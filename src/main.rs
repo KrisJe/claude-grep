@@ -301,16 +301,12 @@ fn main() {
         }
     }
 
-    // --- output -------------------------------------------------------------
-    let slug = if all_projects {
-        "all-projects".to_string()
-    } else {
-        slug_for(&cwd)
-    };
-    let mut out_dir = projects_dir().join(&slug).join("memory");
-    if !out_dir.is_dir() {
-        out_dir = cwd.clone(); // last-resort
-    }
+    // --- output: write next to the binary (the skill dir), fall back to cwd -
+    let out_dir = env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(Path::to_path_buf))
+        .filter(|d| d.is_dir())
+        .unwrap_or_else(|| cwd.clone());
     let out = out_dir.join("remember.md");
 
     let mut md = String::new();
@@ -324,7 +320,7 @@ fn main() {
         top.len(),
     ));
     md.push_str(
-        "> Regenerated on every `session-grep` run. Query-scoped scratch — do not \
+        "> Regenerated on every `/claude-grep` run. Query-scoped scratch — do not \
          trust stale contents; re-run before reading.\n\n",
     );
     if top.is_empty() {
