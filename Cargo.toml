@@ -1,13 +1,13 @@
 [package]
-name = "session-grep"
+name = "claude-grep"
 version = "0.1.0"
 edition = "2021"
 description = "Keyword-search past Claude Code chat sessions (raw JSONL transcripts) and write a compact, secret-scrubbed digest for recall."
 license = "Apache-2.0"
-repository = "https://github.com/KrisJe/session-grep"
+repository = "https://github.com/KrisJe/claude-grep"
 
 [[bin]]
-name = "session-grep"
+name = "claude-grep"
 path = "src/main.rs"
 
 [dependencies]

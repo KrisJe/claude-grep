@@ -12,6 +12,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "claude-grep"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde_json",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -110,14 +118,6 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "session-grep"
-version = "0.1.0"
-dependencies = [
- "regex",
- "serde_json",
 ]
 
 [[package]]
