@@ -1,0 +1,20 @@
+[package]
+name = "session-grep"
+version = "0.1.0"
+edition = "2021"
+description = "Keyword-search past Claude Code chat sessions (raw JSONL transcripts) and write a compact, secret-scrubbed digest for recall."
+license = "Apache-2.0"
+repository = "https://github.com/KrisJe/session-grep"
+
+[[bin]]
+name = "session-grep"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+regex = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
