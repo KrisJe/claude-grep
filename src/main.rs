@@ -301,12 +301,14 @@ fn main() {
         }
     }
 
-    // --- output: write next to the binary (the skill dir), fall back to cwd -
-    let out_dir = env::current_exe()
-        .ok()
-        .and_then(|p| p.parent().map(Path::to_path_buf))
-        .filter(|d| d.is_dir())
-        .unwrap_or_else(|| cwd.clone());
+    // --- output: a stable per-user dir, overridable via CLAUDE_GREP_DIR.
+    // The receipt prints the absolute path so the caller reads whatever we wrote.
+    let out_dir = match env::var_os("CLAUDE_GREP_DIR") {
+        Some(d) => PathBuf::from(d),
+        None => home().join(".claude").join("claude-grep"),
+    };
+    let _ = fs::create_dir_all(&out_dir);
+    let out_dir = if out_dir.is_dir() { out_dir } else { cwd.clone() };
     let out = out_dir.join("remember.md");
 
     let mut md = String::new();

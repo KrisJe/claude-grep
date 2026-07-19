@@ -1,0 +1,19 @@
+{
+  "name": "claude-grep",
+  "version": "1.0.0",
+  "description": "Keyword-search past Claude Code chat sessions (raw JSONL transcripts) and pull the matches back into context. Use when the user asks 'did we discuss X before', 'what did we decide about Y', 'how did we solve Z', or wants to recall an earlier session.",
+  "author": {
+    "name": "KrisJe"
+  },
+  "homepage": "https://github.com/KrisJe/claude-grep",
+  "repository": "https://github.com/KrisJe/claude-grep",
+  "license": "Apache-2.0",
+  "keywords": [
+    "claude-code",
+    "recall",
+    "cross-session",
+    "memory",
+    "transcript-search",
+    "grep"
+  ]
+}

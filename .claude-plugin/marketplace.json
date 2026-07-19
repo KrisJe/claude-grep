@@ -1,0 +1,28 @@
+{
+  "name": "claude-grep-marketplace",
+  "owner": {
+    "name": "KrisJe"
+  },
+  "metadata": {
+    "description": "A marketplace for the claude-grep skill — keyword recall across past Claude Code chat sessions.",
+    "version": "1.0.0",
+    "repository": "https://github.com/KrisJe/claude-grep",
+    "homepage": "https://github.com/KrisJe/claude-grep"
+  },
+  "plugins": [
+    {
+      "name": "claude-grep",
+      "source": "./claude-grep",
+      "description": "Keyword-search past Claude Code chat sessions (raw JSONL transcripts) and pull the matches back into context. Use when the user asks 'did we discuss X before', 'what did we decide about Y', 'how did we solve Z', or wants to recall an earlier session.",
+      "version": "1.0.0",
+      "keywords": [
+        "claude-code",
+        "recall",
+        "cross-session",
+        "memory",
+        "transcript-search",
+        "grep"
+      ]
+    }
+  ]
+}
